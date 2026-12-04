@@ -9,5 +9,13 @@ elif [[ $(cat ~/private.sh) != "$content" ]]; then
     exit 1
 fi
 
+before=$(stat -c '%a %A' ~/private.sh)
 chmod 500 ~/private.sh
+after=$(stat -c '%a %A' ~/private.sh)
 ls -l ~/private.sh
+
+if [[ $before != "$after" ]]; then
+    cd -- "$(dirname -- "$0")"
+    printf '%s | private.sh | chmod 500\n  %s -> %s\n' \
+        "$(date -Iseconds)" "$before" "$after" >> change_log.txt
+fi
