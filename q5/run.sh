@@ -16,3 +16,6 @@ if [[ -z $matches ]]; then
 fi
 
 printf '%s\n' "$matches"
+
+printf '\nPID\n'
+awk '{print $2}' <<< "$matches"
